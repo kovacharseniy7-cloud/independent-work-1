@@ -1,0 +1,37 @@
+public static class Bob
+{
+    public static string Response(string statment)
+    {
+        // 1. Перевірка на тишу
+        if (string.IsNullOrWhiteSpace(statment))
+        {
+            return "Fine. Be that way!";
+        }
+        // Прибираємо пробіли з початку і кінця 
+        statment = statment.Trim();
+
+        bool isQuestion = statment.EndsWith("?");
+        bool hasLetters = statment.Any(char.IsLetter);
+        bool isRespond = hasLetters && statment.ToUpper() == statment;
+
+        // 2. Крик + питання 
+        if (isRespond && isQuestion)
+        {
+            return "Calm down, I know what I'm doing!";
+        }
+
+        // 3. Просто крик 
+        if (isRespond)
+        {
+            return "Whoa, chill out!"; 
+        }
+
+        // 4. Просто питання 
+        if (isQuestion)
+        {
+            return "Sure.";
+        }
+        // 5. Все інше 
+        return "Whatever.";
+    }
+}

@@ -1,0 +1,33 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+public static class ParallelLetterFrequency
+{
+    public static Task<Dictionary<char, int>> Calculate(IEnumerable<string> texts)
+    {
+        return Task.Run(() =>
+        {
+            Dictionary<char, int> result = new Dictionary<char, int>();
+            object locker = new object();
+
+            Parallel.ForEach(texts, text =>
+            {
+                foreach (char c in text.ToLower())
+                {
+                    if (!char.IsLetter(c))
+                        continue;
+
+                    lock (locker)
+                    {
+                        if (!result.ContainsKey(c))
+                            result[c] = 0;
+
+                        result[c]++;
+                    }
+                }
+            });
+
+            return result;
+        });
+    }
+}

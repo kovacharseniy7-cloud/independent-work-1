@@ -1,0 +1,49 @@
+public class Clock
+{
+    private const int MinutesInDay = 24 * 60;
+    private readonly int totalMinutes;
+
+    public Clock(int hours, int minutes)
+    {
+        int allMinutes = hours * 60 + minutes;
+        totalMinutes = Normalize(allMinutes);
+    }
+
+    public Clock Add(int minutesToAdd)
+    {
+        return new Clock(0, totalMinutes + minutesToAdd);
+    }
+
+    public Clock Subtract(int minutesToSubtract)
+    {
+        return new Clock(0, totalMinutes - minutesToSubtract);
+    }
+
+    private int Normalize(int minutes)
+    {
+        int result = minutes % MinutesInDay;
+        if (result < 0)
+            result += MinutesInDay;
+        return result;
+    }
+
+    public override bool Equals(object obj)
+    {
+        if (obj is Clock other)
+            return totalMinutes == other.totalMinutes;
+
+        return false;
+    }
+
+    public override int GetHashCode()
+    {
+        return totalMinutes.GetHashCode();
+    }
+
+    public override string ToString()
+    {
+        int hours = totalMinutes / 60;
+        int minutes = totalMinutes % 60;
+        return $"{hours:D2}:{minutes:D2}";
+    }
+}

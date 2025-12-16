@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+
+public static class PascalsTriangle
+{
+    public static IEnumerable<IEnumerable<int>> Calculate(int rows)
+    {
+        var result = new List<List<int>>();
+
+        // якщо рядків 0 — повертаємо порожній результат
+        if (rows <= 0)
+        {
+            return result;
+        }
+
+        // перший рядок
+        result.Add(new List<int> { 1 });
+
+        // створюємо наступні рядки
+        for (int i = 1; i < rows; i++)
+        {
+            var previousRow = result[i - 1];
+            var currentRow = new List<int>();
+
+            // перше число завжди 1
+            currentRow.Add(1);
+
+            // середні числа
+            for (int j = 1; j < previousRow.Count; j++)
+            {
+                int value = previousRow[j - 1] + previousRow[j];
+                currentRow.Add(value);
+            }
+
+            // останнє число завжди 1
+            currentRow.Add(1);
+
+            result.Add(currentRow);
+        }
+
+        return result;
+    }
+}

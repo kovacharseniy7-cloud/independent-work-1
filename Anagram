@@ -1,0 +1,31 @@
+public class Anagram
+{
+    private readonly string baseWord;
+
+    public Anagram(string baseWord)
+    {
+        this.baseWord = baseWord.ToLower(); // приводимо базове слово до нижнього регістру
+    }
+
+    public string[] FindAnagrams(string[] potentialMatches)
+    {
+        List<string> result = new List<string>();
+
+        foreach (var word in potentialMatches)
+        {
+            string lowerWord = word.ToLower();
+
+            // слово не повинно бути самим собою
+            if (lowerWord == baseWord)
+                continue;
+
+            // сортуємо букви та перевіряємо на співпадіння
+            if (String.Concat(lowerWord.OrderBy(c => c)) == String.Concat(baseWord.OrderBy(c => c)))
+            {
+                result.Add(word); // додаємо у результат
+            }
+        }
+
+        return result.ToArray();
+    }
+}
